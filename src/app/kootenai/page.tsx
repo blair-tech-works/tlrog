@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Kootenai River",
@@ -201,7 +202,10 @@ export default function KootenaiPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-5xl text-center mb-12">Places To Stay</h2>
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="p-8 rounded" style={{ background: "var(--bg)" }}>
+            <div className="p-8 rounded overflow-hidden" style={{ background: "var(--bg)" }}>
+              <div className="relative aspect-[4/3] rounded overflow-hidden mb-4 -mx-8 -mt-8">
+                <Image src="/images/kootenai/twin-rivers.jpg" alt="Twin Rivers Resort" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+              </div>
               <h3 className="text-xl mb-3">Twin Rivers Resort</h3>
               <p className="mb-2" style={{ color: "var(--text-body)", fontFamily: "var(--font-body)" }}>
                 At the confluence of the Kootenai and Moyie rivers. Cabins plus tent and RV
@@ -220,7 +224,10 @@ export default function KootenaiPage() {
                 </p>
               </div>
             </div>
-            <div className="p-8 rounded" style={{ background: "var(--bg)" }}>
+            <div className="p-8 rounded overflow-hidden" style={{ background: "var(--bg)" }}>
+              <div className="relative aspect-[4/3] rounded overflow-hidden mb-4 -mx-8 -mt-8">
+                <Image src="/images/kootenai/best-western.jpg" alt="Best Western Plus, Bonners Ferry" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+              </div>
               <h3 className="text-xl mb-3">Best Western Plus, Bonners Ferry</h3>
               <p className="mb-2" style={{ color: "var(--text-body)", fontFamily: "var(--font-body)" }}>
                 Kootenai River Inn Casino &amp; Spa in Bonners Ferry, Idaho.
@@ -240,14 +247,20 @@ export default function KootenaiPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-5xl text-center mb-12">Other Things To Do</h2>
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="p-8 rounded" style={{ background: "var(--bg-warm)" }}>
+            <div className="p-8 rounded overflow-hidden" style={{ background: "var(--bg-warm)" }}>
+              <div className="relative aspect-[4/3] rounded overflow-hidden mb-4 -mx-8 -mt-8">
+                <Image src="/images/kootenai/myrtle-falls.jpg" alt="Myrtle Falls trail" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+              </div>
               <h3 className="text-xl mb-3">Myrtle Falls</h3>
               <p style={{ color: "var(--text-body)", fontFamily: "var(--font-body)" }}>
                 A short trail next to the Kootenai Wildlife Area with waterfalls and streams. A
                 great family day hike.
               </p>
             </div>
-            <div className="p-8 rounded" style={{ background: "var(--bg-warm)" }}>
+            <div className="p-8 rounded overflow-hidden" style={{ background: "var(--bg-warm)" }}>
+              <div className="relative aspect-[4/3] rounded overflow-hidden mb-4 -mx-8 -mt-8">
+                <Image src="/images/kootenai/schweitzer.jpg" alt="Schweitzer Mountain Resort" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+              </div>
               <h3 className="text-xl mb-3">Schweitzer Mountain Resort</h3>
               <p className="mb-2" style={{ color: "var(--text-body)", fontFamily: "var(--font-body)" }}>
                 Winter skiing and snowboarding, plus summer hiking and mountain biking. The Sky

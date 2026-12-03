@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -10,16 +11,19 @@ const TEAM = [
   {
     name: "Colby Blair",
     role: "Owner & Head Guide",
+    photo: "/images/about/colby-blair.jpg",
     bio: "Colby grew up in the Salmon River valley as an angler, whitewater kayaker, rafter, and backcountry snowboarder. He runs concierge and day-to-day operations at The Last Resort and specializes in all fish species — especially steelhead, salmon, lake trout, and other trout.",
   },
   {
     name: "Leeanna Young",
     role: "Lead Guide",
+    photo: "/images/about/leeanna-young.jpg",
     bio: "Leeanna is a veteran fly fisher on the Kootenai River with over 20 years of experience on that water. If you want the local knowledge that only comes from decades on the river, she’s the guide to fish with.",
   },
   {
     name: "Ryan Tomczyk",
     role: "Lead Guide",
+    photo: "/images/about/ryan-tomczyk.jpg",
     bio: "Ryan spends his summers at Firehole Ranch in Montana and hails from Boise, Idaho. He develops the Snake River and Salmon River fisheries for The Last Resort and is also an avid wing shooter. He specializes in trout, salmon, and steelhead.",
   },
 ];
@@ -44,10 +48,15 @@ export default function AboutUsPage() {
               key={member.name}
               className={`flex flex-col md:flex-row gap-8 items-center ${i % 2 === 1 ? "md:flex-row-reverse" : ""}`}
             >
-              <div
-                className="w-full md:w-1/3 aspect-square rounded-full shrink-0"
-                style={{ background: "var(--stone)" }}
-              />
+              <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden shrink-0 relative">
+                <Image
+                  src={member.photo}
+                  alt={member.name}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 192px, 224px"
+                />
+              </div>
               <div className="md:w-2/3">
                 <h2 className="text-3xl mb-2">{member.name}</h2>
                 <p

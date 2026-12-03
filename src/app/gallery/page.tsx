@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -6,10 +7,10 @@ export const metadata: Metadata = {
     "Photo gallery of The Last Resort Lodge and Idaho's finest fly fishing waters.",
 };
 
-const PLACEHOLDERS = Array.from({ length: 12 }, (_, i) => ({
-  id: i + 1,
-  aspect: i % 3 === 0 ? "aspect-[4/3]" : i % 3 === 1 ? "aspect-square" : "aspect-[3/4]",
-}));
+const PHOTOS = Array.from({ length: 30 }, (_, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  return { id: i + 1, src: `/images/gallery/photo-${num}.jpg`, alt: `Gallery photo ${i + 1}` };
+});
 
 export default function GalleryPage() {
   return (
@@ -28,16 +29,19 @@ export default function GalleryPage() {
 
       {/* Gallery Grid */}
       <section className="py-24 px-6">
-        <div className="max-w-6xl mx-auto columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-          {PLACEHOLDERS.map((item) => (
+        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {PHOTOS.map((photo) => (
             <div
-              key={item.id}
-              className={`${item.aspect} rounded overflow-hidden break-inside-avoid`}
-              style={{ background: "var(--stone)" }}
+              key={photo.id}
+              className="relative aspect-square overflow-hidden rounded group"
             >
-              <div className="w-full h-full flex items-center justify-center" style={{ color: "var(--accent-dark)", fontFamily: "var(--font-body)" }}>
-                <span className="text-sm opacity-50">Photo {item.id}</span>
-              </div>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              />
             </div>
           ))}
         </div>

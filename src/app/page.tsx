@@ -6,9 +6,14 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative h-screen min-h-[600px] -mt-16">
-        <div className="absolute inset-0 bg-black">
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60" />
-        </div>
+        <Image
+          src="/images/lodge/hero.jpg"
+          alt="The Last Resort Lodge on the Little Salmon River"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
           <h1
             className="text-5xl md:text-7xl lg:text-8xl mb-4"
@@ -58,16 +63,16 @@ export default function HomePage() {
       <section className="px-6 pb-24">
         <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
           {[
-            { title: "Gallery", href: "/gallery", desc: "Explore the lodge and its surroundings" },
-            { title: "The Lodge", href: "/lodge", desc: "Rooms, amenities, and more" },
-            { title: "Packages", href: "/packages", desc: "Special deals on trips and lodging" },
+            { title: "Gallery", href: "/gallery", desc: "Explore the lodge and its surroundings", img: "/images/home/gallery-card.jpg" },
+            { title: "The Lodge", href: "/lodge", desc: "Rooms, amenities, and more", img: "/images/home/amenities-card.jpg" },
+            { title: "Packages", href: "/packages", desc: "Special deals on trips and lodging", img: "/images/home/packages-card.jpg" },
           ].map((card) => (
             <Link
               key={card.href}
               href={card.href}
               className="group relative aspect-[4/3] overflow-hidden rounded"
-              style={{ background: "#e5e3df" }}
             >
+              <Image src={card.img} alt={card.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors z-10" />
               <div className="absolute inset-0 flex flex-col items-center justify-center z-20 text-center px-6">
                 <h3 className="text-2xl mb-2" style={{ color: "#ffffff", fontFamily: "var(--font-display)" }}>{card.title}</h3>
@@ -81,6 +86,7 @@ export default function HomePage() {
       {/* History / About teaser */}
       <section className="py-24 px-6" style={{ background: "var(--bg-warm)" }}>
         <div className="max-w-4xl mx-auto text-center">
+          <Image src="/images/home/hero-badge.png" alt="The Last Resort badge" width={80} height={80} className="mx-auto mb-6 opacity-60" />
           <p
             className="text-sm tracking-[0.3em] uppercase mb-4"
             style={{ color: "var(--accent-dark)", fontFamily: "var(--font-body)" }}

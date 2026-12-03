@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -7,9 +8,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <h3 className="text-xl mb-4" style={{ color: "white", fontFamily: "var(--font-display)" }}>
-              The Last Resort
-            </h3>
+            <Image src="/images/logo/tlrog-logo.png" alt="The Last Resort" width={120} height={40} className="mb-4 brightness-0 invert" />
             <p className="text-white/50 text-sm leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>
               Outfitter &amp; Guide Service<br />
               5538 Hwy 95<br />
@@ -72,12 +71,12 @@ export default function Footer() {
           <p className="text-white/30 text-xs" style={{ fontFamily: "var(--font-body)" }}>
             &copy; {new Date().getFullYear()} The Last Resort Outfitter &amp; Guides LLC. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <a href="https://fishfighterproducts.com" target="_blank" rel="noopener noreferrer" className="text-white/20 hover:text-white/40 text-xs transition-colors" style={{ fontFamily: "var(--font-body)" }}>
-              Fish Fighter Products
+          <div className="flex items-center gap-6">
+            <a href="https://fishfighterproducts.com" target="_blank" rel="noopener noreferrer" className="opacity-40 hover:opacity-70 transition-opacity">
+              <Image src="/images/partners/fish-fighter.png" alt="Fish Fighter Products" width={80} height={30} className="brightness-0 invert" />
             </a>
-            <a href="https://ioga.org" target="_blank" rel="noopener noreferrer" className="text-white/20 hover:text-white/40 text-xs transition-colors" style={{ fontFamily: "var(--font-body)" }}>
-              IOGA
+            <a href="https://ioga.org" target="_blank" rel="noopener noreferrer" className="opacity-40 hover:opacity-70 transition-opacity">
+              <Image src="/images/partners/ioga.jpg" alt="IOGA" width={80} height={30} className="brightness-0 invert" />
             </a>
           </div>
         </div>

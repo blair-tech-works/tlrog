@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -11,18 +12,22 @@ const ROOMS = [
   {
     name: "Ram Room",
     desc: "Direct access to the deck, near the fireplace. One queen log bed plus an extra single bed. Shared bathroom.",
+    image: "/images/lodge/ram-room.jpg",
   },
   {
     name: "Fish Room",
     desc: "The favorite room. Private bathroom with shower, in-room sink, two beds, and direct deck access.",
+    image: "/images/lodge/groups.jpg",
   },
   {
     name: "Bird Room",
     desc: "Two beds, shared bathroom. Perfect for layovers after long days of fishing or hunting.",
+    image: "/images/lodge/bird-room.jpg",
   },
   {
     name: "Buck Room",
     desc: "One bed, large closet, walk-in shower. Private deck with direct access to the hot tub, fire pit, and backyard.",
+    image: "/images/lodge/kitchen.jpg",
   },
 ];
 
@@ -43,8 +48,10 @@ export default function LodgePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative py-32 px-6 -mt-16 pt-32" style={{ background: "#1d1d1d" }}>
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative py-32 px-6 -mt-16 pt-32 min-h-[60vh]">
+        <Image src="/images/lodge/hero.jpg" alt="The Last Resort Lodge" fill className="object-cover" priority />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="relative max-w-4xl mx-auto text-center">
           <p className="text-sm tracking-[0.3em] uppercase mb-4" style={{ color: "var(--accent)", fontFamily: "var(--font-body)" }}>
             At The Last Resort Lodge
           </p>
@@ -59,6 +66,7 @@ export default function LodgePage() {
           </p>
         </div>
       </section>
+
 
       {/* Book CTA */}
       <section className="py-16 px-6 text-center" style={{ background: "var(--bg-warm)" }}>
@@ -81,7 +89,9 @@ export default function LodgePage() {
           <div className="grid md:grid-cols-2 gap-8">
             {ROOMS.map((room) => (
               <div key={room.name} className="p-8 rounded" style={{ background: "var(--bg-warm)" }}>
-                <div className="aspect-[4/3] rounded mb-6" style={{ background: "var(--stone)" }} />
+                <div className="relative aspect-[4/3] rounded mb-6 overflow-hidden">
+                  <Image src={room.image} alt={room.name} fill className="object-cover" />
+                </div>
                 <h3 className="text-2xl mb-3">{room.name}</h3>
                 <p style={{ color: "var(--text-body)", fontFamily: "var(--font-body)" }}>{room.desc}</p>
               </div>
@@ -113,6 +123,9 @@ export default function LodgePage() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-5xl mb-6">Amenities</h2>
           <h3 className="text-xl mb-8" style={{ color: "var(--accent-dark)" }}>Room to relax</h3>
+          <div className="relative aspect-[16/9] rounded overflow-hidden mb-8">
+            <Image src="/images/lodge/amenities.jpg" alt="Backyard and Little Salmon River" fill className="object-cover" />
+          </div>
           <p className="text-lg leading-relaxed" style={{ color: "var(--text-body)", fontFamily: "var(--font-body)" }}>
             The backyard sits next to the Little Salmon River &mdash; perfect for big groups,
             outdoor cooking, and fireside relaxing. A covered deck works in any weather. Warm up
@@ -139,6 +152,9 @@ export default function LodgePage() {
               </ul>
             </div>
             <div>
+              <div className="relative aspect-[4/3] rounded overflow-hidden mb-4">
+                <Image src="/images/lodge/rapid-river.jpg" alt="Rapid River Trail" fill className="object-cover" />
+              </div>
               <h3 className="text-2xl mb-4">Hiking</h3>
               <ul className="space-y-2" style={{ fontFamily: "var(--font-body)" }}>
                 {HIKING_LINKS.map((link) => (
@@ -151,6 +167,9 @@ export default function LodgePage() {
               </ul>
             </div>
             <div>
+              <div className="relative aspect-[4/3] rounded overflow-hidden mb-4">
+                <Image src="/images/lodge/zims-hot-springs.jpg" alt="Zims Hot Springs" fill className="object-cover" />
+              </div>
               <h3 className="text-2xl mb-4">Hot Springs</h3>
               <ul className="space-y-2" style={{ fontFamily: "var(--font-body)" }}>
                 <li>
