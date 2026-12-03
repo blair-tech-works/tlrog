@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Book Your Trip",
@@ -55,8 +56,10 @@ export default function BookNowPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative py-32 px-6 -mt-16 pt-32" style={{ background: "#1d1d1d" }}>
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative h-[50vh] min-h-[350px] -mt-16 flex items-center">
+        <Image src="/images/lodge/hero.jpg" alt="Book your Idaho adventure" fill className="object-cover" priority />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="relative z-10 max-w-4xl mx-auto text-center px-6">
           <h1 className="text-4xl md:text-6xl lg:text-7xl mb-8" style={{ color: "#ffffff" }}>
             Book Your Idaho Adventure
           </h1>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -30,8 +31,9 @@ export default function Navigation() {
       style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(8px)" }}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
-        <Link href="/" className="text-white text-lg tracking-wider" style={{ fontFamily: "var(--font-display)" }}>
-          The Last Resort
+        <Link href="/" className="flex items-center gap-2">
+          <Image src="/images/logo/tlrog-logo.png" alt="The Last Resort" width={32} height={32} className="invert" />
+          <span className="text-white text-lg tracking-wider" style={{ fontFamily: "var(--font-display)" }}>The Last Resort</span>
         </Link>
 
         {/* Desktop nav */}
