@@ -9,8 +9,8 @@
   --accent: #c6c5b3;
   --accent-dark: #8a8770;
   --stone: #e5e3df;
-  --font-display: "freight-big-pro", "Georgia", serif;
-  --font-body: "futura-pt", "Helvetica Neue", sans-serif;
+  --font-display: "Playfair Display", "freight-big-pro", "Georgia", serif;
+  --font-body: "Lato", "futura-pt", "Helvetica Neue", sans-serif;
 }
 
 @theme inline {
