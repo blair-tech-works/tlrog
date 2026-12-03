@@ -1,69 +1,148 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      {/* Hero */}
+      <section className="relative h-screen min-h-[600px] -mt-16">
+        <div className="absolute inset-0 bg-black">
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60" />
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+          <h1
+            className="text-5xl md:text-7xl lg:text-8xl mb-4"
+            style={{ color: "#ffffff", fontFamily: "var(--font-display)" }}
+          >
+            The Last Resort
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-12 h-px bg-white/40" />
+            <p className="text-sm tracking-[0.3em] uppercase" style={{ color: "var(--accent)", fontFamily: "var(--font-body)" }}>
+              Lodging &amp; Fishing Outfitting
+            </p>
+            <div className="w-12 h-px bg-white/40" />
+          </div>
+          <p className="text-white/70 text-lg mb-8" style={{ fontFamily: "var(--font-body)" }}>
+            (208) 628-3029
+          </p>
+          <Link
+            href="/booknow"
+            className="inline-block px-8 py-3 border border-white/50 text-sm tracking-[0.2em] uppercase transition-all hover:bg-white hover:text-black"
+            style={{ color: "#ffffff", fontFamily: "var(--font-body)" }}
+          >
+            Book Your Stay
+          </Link>
+        </div>
+      </section>
+
+      {/* Intro */}
+      <section className="py-24 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <p
+            className="text-sm tracking-[0.3em] uppercase mb-4"
+            style={{ color: "var(--accent-dark)", fontFamily: "var(--font-body)" }}
+          >
+            New Meadows, Idaho
+          </p>
+          <h2 className="text-3xl md:text-5xl mb-8">An Inviting Escape</h2>
+          <p className="text-lg leading-relaxed" style={{ color: "var(--text-body)" }}>
+            Nested in the central Pacific Northwest wilderness, The Last Resort Lodge provides
+            the perfect location to reach all the best fishing in Idaho. Located along U.S.
+            Highway 95 in New Meadows, the lodge sits on the banks of the Little Salmon River.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Image Cards */}
+      <section className="px-6 pb-24">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+          {[
+            { title: "Gallery", href: "/gallery", desc: "Explore the lodge and its surroundings" },
+            { title: "The Lodge", href: "/lodge", desc: "Rooms, amenities, and more" },
+            { title: "Packages", href: "/packages", desc: "Special deals on trips and lodging" },
+          ].map((card) => (
+            <Link
+              key={card.href}
+              href={card.href}
+              className="group relative aspect-[4/3] overflow-hidden rounded"
+              style={{ background: "#e5e3df" }}
+            >
+              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors z-10" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center z-20 text-center px-6">
+                <h3 className="text-2xl mb-2" style={{ color: "#ffffff", fontFamily: "var(--font-display)" }}>{card.title}</h3>
+                <p className="text-sm" style={{ color: "rgba(255,255,255,0.7)", fontFamily: "var(--font-body)" }}>{card.desc}</p>
+              </div>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* History / About teaser */}
+      <section className="py-24 px-6" style={{ background: "var(--bg-warm)" }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <p
+            className="text-sm tracking-[0.3em] uppercase mb-4"
+            style={{ color: "var(--accent-dark)", fontFamily: "var(--font-body)" }}
+          >
+            Est. 2019
+          </p>
+          <h2 className="text-3xl md:text-5xl mb-8">Our History</h2>
+          <p className="text-lg leading-relaxed mb-10" style={{ color: "var(--text-body)" }}>
+            The Last Resort was born out of a passion for Idaho&rsquo;s wild rivers and rugged
+            landscapes. What started as a small guide operation has grown into a full-service
+            outfitter and lodge, offering world-class fly fishing on some of the most iconic
+            waters in the Pacific Northwest.
+          </p>
+          <Link
+            href="/aboutus"
+            className="inline-block px-8 py-3 border text-sm tracking-[0.2em] uppercase transition-all hover:bg-black hover:text-white"
+            style={{ borderColor: "var(--text-primary)", color: "var(--text-primary)", fontFamily: "var(--font-body)" }}
+          >
+            Learn More
+          </Link>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="relative py-32 px-6" style={{ background: "#1d1d1d" }}>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl md:text-5xl mb-6" style={{ color: "#ffffff" }}>
+            We can&rsquo;t wait to see you
+          </h2>
+          <p className="text-lg mb-10" style={{ color: "rgba(255,255,255,0.6)", fontFamily: "var(--font-body)" }}>
+            Book your Idaho adventure today and experience some of the finest fly fishing in the West.
+          </p>
+          <Link
+            href="/booknow"
+            className="inline-block px-8 py-3 border border-white/50 text-sm tracking-[0.2em] uppercase transition-all hover:bg-white hover:text-black"
+            style={{ color: "#ffffff", fontFamily: "var(--font-body)" }}
+          >
+            Book Your Trip
+          </Link>
+        </div>
+      </section>
+
+      {/* Map */}
+      <section className="py-24 px-6">
+        <div className="max-w-4xl mx-auto text-center mb-12">
+          <h2 className="text-3xl md:text-5xl mb-6">Find Us</h2>
+          <p style={{ color: "var(--text-body)", fontFamily: "var(--font-body)" }}>
+            5538 Hwy 95, New Meadows, ID 83654
+          </p>
+        </div>
+        <div className="max-w-4xl mx-auto rounded overflow-hidden" style={{ height: "400px", border: "1px solid var(--stone)" }}>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2800!2d-116.330996!3d45.244861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54a6eaea75a35f75%3A0xdba364904f0a6dfe!2sThe%20Last%20Resort%20Lodge!5e0!3m2!1sen!2sus!4v1"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </section>
+    </>
   );
 }
